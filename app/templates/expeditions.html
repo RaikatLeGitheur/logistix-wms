@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %} · Expéditions{% endblock %}
+{% block content %}
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <h1>Expéditions</h1>
+    {% if user.role in ['ENCADREMENT','ADMIN'] %}
+      <a class="btn" href="{{ url_for('views.new_expedition') }}">+ Nouvelle</a>
+    {% endif %}
+  </div>
+  <form method="get" style="margin:12px 0">
+    <input name="q" value="{{ q }}" placeholder="Rechercher (référence, destinataire)…">
+  </form>
+  <table>
+    <tr><th>#</th><th>Référence</th><th>Destinataire</th><th>Ville</th><th>Statut</th><th>Créée par</th></tr>
+    {% for e in items %}      <tr><td>{{ e.id }}</td><td>{{ e.reference }}</td><td>{{ e.destinataire }}</td>
+          <td>{{ e.ville }}</td><td><span class="badge">{{ e.statut }}</span></td><td>{{ e.created_by }}</td></tr>
+    {% else %}
+      <tr><td colspan="6">Aucune expédition.</td></tr>
+    {% endfor %}
+  </table>
+{% endblock %}
